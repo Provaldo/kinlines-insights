@@ -1,0 +1,32 @@
+# --- Real data never enters this repo (ADR-0002) ---
+# Exports from D1, local database dumps, anything the import reads from the real service.
+/data/
+/exports/
+*.export.json
+*.dump
+*.sql.gz
+# Secrets: the Cloudflare token and the local database password (ADR-0006).
+/config/local.env
+.env
+.env.*
+!.env.example
+
+# --- Java / Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+
+# --- Node / React (web/) ---
+node_modules/
+dist/
+coverage/
+
+# --- IDEs and OS ---
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
