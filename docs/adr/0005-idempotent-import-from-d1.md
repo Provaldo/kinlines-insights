@@ -40,7 +40,7 @@ reports are always new rows with an `id`; a daily job deletes rows older than 6 
   `wrangler d1 execute … --json` returns. Steps 2–3 only: no watermark, no mirror check.
 - **Retention:** a scheduled job (Spring `@Scheduled`, daily, and once at start-up) deletes rows whose
   `received_at` is older than 6 months, with an injected `Clock` for tests. It works without D1 and without imports.
-- **Forget a report id:** deletes its rows here; the owner deletes it in D1 with `wrangler` (the token can't).
+- **Forget a report id:** deletes its rows here; the owner deletes it in D1 with `wrangler` (the tool never writes to D1, ADR-0006).
 - **One run at a time:** a second import while one is running gets `409 Conflict`.
 - **HTTP client:** Spring's `RestClient`, timeouts set (connect 5 s, read 30 s), no retries inside a run (the next
   run catches up).

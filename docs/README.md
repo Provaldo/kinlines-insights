@@ -15,7 +15,7 @@
 | [0003](adr/0003-java-21-spring-boot-maven.md) | Java 21, Spring Boot 4 and Maven | Proposed |
 | [0004](adr/0004-postgresql-flyway-jpa.md) | PostgreSQL, Flyway, JPA for writes and SQL for insights | Proposed |
 | [0005](adr/0005-idempotent-import-from-d1.md) | Idempotent import from D1, mirror check and retention | Proposed |
-| [0006](adr/0006-read-only-token-in-environment.md) | A read-only Cloudflare token, kept in the environment | Proposed |
+| [0006](adr/0006-read-only-token-in-environment.md) | A D1 Read token, kept in the environment (S1: it can still write; safeguards) | Proposed |
 | [0007](adr/0007-validate-imports-refuse-dont-repair.md) | Validate every imported row: refuse, don't repair | Proposed |
 | [0008](adr/0008-localhost-only-docker-compose.md) | Runs on localhost only, with Docker Compose | Proposed |
 | [0009](adr/0009-testing-tools.md) | Testing tools | Proposed |

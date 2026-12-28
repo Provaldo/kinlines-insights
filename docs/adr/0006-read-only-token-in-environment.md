@@ -1,4 +1,4 @@
-# ADR-0006 — A read-only Cloudflare token, kept in the environment
+# ADR-0006 — A D1 Read token, kept in the environment
 
 - **Status:** Proposed
 - **Date:** 2026-12-28
@@ -6,7 +6,7 @@
 - **Scope:** Backend + Process
 
 ## Context
-The D1 HTTP API needs a Cloudflare API token. Whoever holds it can read every report (threat note TI1, TI2). The
+The D1 HTTP API needs a Cloudflare API token. Whoever holds it can read every report, and (check S1 below) also run write statements (threat note TI1, TI2). The
 owner creates it; it must never appear in the repo, the logs, the browser or a chat.
 
 ## Options considered
@@ -32,10 +32,26 @@ owner creates it; it must never appear in the repo, the logs, the browser or a c
   `Authorization: Bearer` header to `api.cloudflare.com`.
 - **S1, a check before the D1 client is written**: the owner runs, with the variables set, one `curl` call with
   `SELECT COUNT(*) FROM reports` (expect HTTP 200) and one with `DELETE FROM reports WHERE 0` (deletes nothing
-  even if allowed; expect a refusal), printing only the status code. The result goes into this ADR.
+  even if allowed; expect a refusal), printing only the status code.
+- **S1 result (2026-12-28): the token is not read-only in practice.** Token permissions: only `D1: Read` on the
+  owner's account (checked in the dashboard). `SELECT` → 200. `DELETE … WHERE 0` → HTTP 200, `success: true`,
+  `changes: 0`: D1 ran the write statement (it matched no row, so nothing changed). So Cloudflare's D1 Read
+  permission does not restrict which SQL the `/query` endpoint runs; no token can make D1 read-only.
+- **Accepted risk, with safeguards** (owner, 2026-12-28, option (a) of three; the others were (b) a second, read-only
+  Worker behind Cloudflare Access, which adds an internet-facing read endpoint against Kinlines T10, and (c) no
+  token, only `wrangler` exports by hand, which makes every import manual):
+  - the token stays only in `config/local.env` on the owner's PC, with an expiry date, and is revoked on any doubt;
+  - the tool's SQL to D1 is a **fixed set of `SELECT` constants in one class** (`D1Queries`); the D1 client takes a
+    query from that set, never a string, and a test fails if any of them is not a single `SELECT`;
+  - a test checks that every request the D1 client sends (in `@RestClientTest`) carries one of those statements;
+  - if something is ever written by mistake, **D1 Time Travel** can restore the database to any minute of the
+    last 30 days (`wrangler d1 time-travel restore`).
 - **Rotation:** on any doubt, revoke in Cloudflare and make a new one; nothing else changes.
 
 ## Consequences
-- Positive: nothing secret in the repo; a leaked token can only read, and expires.
-- Negative / trade-offs: a plain-text file on the owner's disk (same trust as the database copy itself, TI3).
-- Follow-ups: S1 result; `config/local.env.example`; gitleaks in CI (milestone 2).
+- Positive: nothing secret in the repo; the token expires; the tool itself can only send its fixed `SELECT`s.
+- Negative / trade-offs: a leaked token could change or delete D1 data, not only read it (S1); D1 Time Travel limits
+  the damage to the last restore point. A plain-text file on the owner's disk (same trust as the database copy
+  itself, TI3).
+- Follow-ups: `config/local.env.example`; `D1Queries` and its tests; gitleaks in CI (milestone 2). Revisit option
+  (b) if the tool ever runs anywhere but the owner's PC, or if Cloudflare adds a truly read-only D1 permission.

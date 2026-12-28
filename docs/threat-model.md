@@ -28,8 +28,11 @@ New trust boundaries: Cloudflare ↔ the owner's PC; the API ↔ the browser (wh
   sent to the browser; gitleaks in CI. If it leaks: revoke it in Cloudflare, make a new one.
 - **TI2. Token can do too much.** Permission **D1 Read** only, one account, an expiry date. Cloudflare scopes D1
   permissions to the account, not to one database: as long as `circles-usage` is the account's only D1 database
-  this is the same. A check before any import code (ADR-0006, S1) proves the token can `SELECT` and is refused for
-  `DELETE`. The tool's SQL is a fixed set of `SELECT`s in one class.
+  this is the same. **Check S1 (2026-12-28) showed that D1 Read does not stop write statements** through the
+  `/query` endpoint (a `DELETE … WHERE 0` ran, changing nothing). Accepted by the owner with safeguards
+  (ADR-0006): the token stays on the PC and expires; the tool sends only a fixed set of `SELECT`s from one class,
+  enforced by tests; D1 Time Travel can restore the last 30 days. A leaked token is therefore a write risk too
+  (TI1: revoke at once).
 - **TI3. Another program or website reaches the local API.** Spring binds to 127.0.0.1 (in Docker, the published
   port is bound to 127.0.0.1). A web page in the same browser can still send requests to localhost:
   - **DNS rebinding** (a hostile site's name made to point to 127.0.0.1, so the browser treats the API as that site):

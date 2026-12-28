@@ -95,6 +95,8 @@ Each maps to one or more tests (ADR-0009). Fixtures are synthetic (ADR-0002).
 - [ ] AC8 — Given a file import, then the same validation and upsert apply, and no mirror check runs.
 - [ ] AC9 — Given D1 answers 401/403 or times out, then the run is `failed` with a reason that never contains the
   token, and nothing stored changes.
+- [ ] AC9a — Every statement the D1 client can send is one of the fixed `D1Queries` constants, and each of them is
+  a single `SELECT` (ADR-0006: the token itself can write, S1).
 
 **Retention and deletion**
 - [ ] AC10 — Given rows with `received_at` older than 6 months (by an injected clock), when the daily job or start-up
