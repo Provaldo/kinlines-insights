@@ -1,6 +1,6 @@
 # ADR-0002 — A separate public repo with synthetic data only
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Owner
 - **Scope:** Process + Data

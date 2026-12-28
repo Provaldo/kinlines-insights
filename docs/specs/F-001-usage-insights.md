@@ -1,6 +1,6 @@
 # F-001 — Usage insights
 
-- **Status:** Draft (2026-12-28)
+- **Status:** Approved (owner, 2026-12-28)
 - **Milestone:** 2 (backend), 3 (React page)
 - **Users:** the owner, on their own computer
 - **Related:** ADR-0001…0009, [data model](../data-model.md), [threat model](../threat-model.md); Kinlines:

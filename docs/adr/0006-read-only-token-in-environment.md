@@ -1,6 +1,6 @@
 # ADR-0006 — A D1 Read token, kept in the environment
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Owner
 - **Scope:** Backend + Process

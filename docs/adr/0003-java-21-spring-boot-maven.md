@@ -1,6 +1,6 @@
 # ADR-0003 — Java 21, Spring Boot 4 and Maven
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Owner
 - **Scope:** Backend

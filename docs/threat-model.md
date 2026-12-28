@@ -1,6 +1,6 @@
 # Threat model note — reading reports onto the owner's computer
 
-- **Status:** Draft (2026-12-28)
+- **Status:** Approved (owner, 2026-12-28)
 - **Extends:** Kinlines [usage-api-threat-model](https://github.com/Provaldo/kinlines/blob/main/docs/engineering/usage-api-threat-model.md)
   (T1–T22, decisions Q1–Q6). This note covers only the new flow; nothing on the phone or the Worker changes.
 - **Implements:** decision Q5 ("an insights script first … its output follows T19 and stays on the owner's

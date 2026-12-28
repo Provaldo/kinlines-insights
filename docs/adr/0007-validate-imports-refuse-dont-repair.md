@@ -1,6 +1,6 @@
 # ADR-0007 — Validate every imported row: refuse, don't repair
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Owner
 - **Scope:** Backend

@@ -1,6 +1,6 @@
 # ADR-0005 — Idempotent import from D1, mirror check and retention
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Owner
 - **Scope:** Backend + Data
